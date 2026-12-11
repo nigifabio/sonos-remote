@@ -49,6 +49,12 @@ eventing (GENA) instead of just polling.
   (that needs their SMAPI partner program), but Favorites/Playlists are just
   more `ContentDirectory` Browse + `AVTransport` Play calls, so this gives
   one-tap access with no OAuth needed on our side.
+- **Radio**: 20 Italian stations built in (Rai Radio 1/2/3, Classica,
+  Isoradio, Radio 24, RTL 102.5, Deejay, Capital, m2o, 105, Virgin, R101,
+  Monte Carlo, Radio Italia, RDS, Kiss Kiss, Radiofreccia, Subasio, Zeta),
+  playable on any room without making them Sonos favourites first. Open it
+  from More ▸ Radio or the Radio tab of the Library. Now playing shows the
+  station and, when the station sends it, the current song.
 - **Queue management**: view, reorder (drag), remove, and jump to any track
   in the current play queue; add anything from the Library browser to the
   end of the queue without interrupting what's playing.

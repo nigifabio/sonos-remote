@@ -4,6 +4,7 @@ struct ContentView: View {
     @EnvironmentObject var vm: SonosViewModel
     @State private var showingIntercom = false
     @State private var showingLibrary = false
+    @State private var showingRadio = false
     @State private var showingQueue = false
     @State private var showingAlarms = false
     @State private var showingHistory = false
@@ -62,6 +63,13 @@ struct ContentView: View {
                     .disabled(vm.selectedGroup == nil)
 
                     Button {
+                        showingRadio = true
+                    } label: {
+                        Label("Radio", systemImage: "dot.radiowaves.left.and.right")
+                    }
+                    .disabled(vm.selectedGroup == nil)
+
+                    Button {
                         showingQueue = true
                     } label: {
                         Label("Queue", systemImage: "list.number")
@@ -93,7 +101,7 @@ struct ContentView: View {
                 } label: {
                     Label("More", systemImage: "ellipsis.circle")
                 }
-                .help("Library, Queue, Alarms, Recently Played, Routines, and Settings")
+                .help("Library, Radio, Queue, Alarms, Recently Played, Routines, and Settings")
             }
         }
         .sheet(isPresented: $showingIntercom) {
@@ -103,6 +111,12 @@ struct ContentView: View {
         .sheet(isPresented: $showingLibrary) {
             if let group = vm.selectedGroup {
                 LibraryView(group: group)
+                    .environmentObject(vm)
+            }
+        }
+        .sheet(isPresented: $showingRadio) {
+            if let group = vm.selectedGroup {
+                LibraryView(group: group, root: .radio)
                     .environmentObject(vm)
             }
         }

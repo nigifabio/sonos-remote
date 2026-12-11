@@ -207,7 +207,72 @@ enum SonosController {
         if let transportRaw, let state = XMLHelpers.value(ofTag: "CurrentTransportState", in: transportRaw) {
             info.isStream = state == TransportState.playing.rawValue && info.durationSeconds == 0
         }
+        if RadioStation.isRadioTrackURI(info.sourceURI) {
+            let mediaXML = try? await SOAPClient.call(host: device.host, service: .avTransport, action: "GetMediaInfo", transport: transport)
+            applyRadioNames(to: &info, positionXML: posXML, mediaXML: mediaXML ?? "")
+        }
         return info
+    }
+
+    /// A radio stream's track metadata names the server ("icecast",
+    /// "playlist.m3u8"), not the station. The station is the title of the
+    /// transport's own metadata (GetMediaInfo); the song, when the stream
+    /// sends one, is `r:streamContent`. Shown as song — station, or just the
+    /// station.
+    static func applyRadioNames(to info: inout TrackInfo, positionXML: String, mediaXML: String) {
+        var station = ""
+        if let escaped = XMLHelpers.value(ofTag: "CurrentURIMetaData", in: mediaXML), !escaped.isEmpty {
+            let meta = XMLHelpers.unescapeXML(escaped)
+            station = XMLHelpers.unescapeXML(XMLHelpers.value(ofTag: "dc:title", in: meta) ?? "")
+        }
+        var content = ""
+        if let escaped = XMLHelpers.value(ofTag: "TrackMetaData", in: positionXML), !escaped.isEmpty {
+            let meta = XMLHelpers.unescapeXML(escaped)
+            content = XMLHelpers.unescapeXML(XMLHelpers.value(ofTag: "r:streamContent", in: meta) ?? "")
+        }
+        var song = radioSong(from: content)
+        // Between songs some stations announce just themselves.
+        if let title = song?.title, title.caseInsensitiveCompare(station) == .orderedSame { song = nil }
+        guard !station.isEmpty || song != nil else { return }
+        if let song {
+            info.title = song.title
+            info.artist = song.artist.isEmpty ? station : song.artist
+        } else {
+            info.title = station
+            info.artist = ""
+        }
+        info.album = station
+        info.isStream = true
+    }
+
+    /// The song a radio stream announces, in the shapes Italian stations
+    /// use: "ARTIST - TITLE" (Shoutcast), "ARTIST~TITLE~ALBUM~…" (United
+    /// Radio: 105, Virgin, RMC…) and "TYPE=SNG|TITLE x|ARTIST y|…" (HLS).
+    /// Nil for jingles, ads and Sonos' own "ZPSTR_" status strings.
+    static func radioSong(from content: String) -> (title: String, artist: String)? {
+        let text = content.trimmingCharacters(in: .whitespaces)
+        guard !text.isEmpty, !text.hasPrefix("ZPSTR_") else { return nil }
+        if text.hasPrefix("TYPE=") {
+            var fields: [String: String] = [:]
+            for part in text.split(separator: "|") {
+                let pieces = part.split(separator: " ", maxSplits: 1).map(String.init)
+                if let key = pieces.first { fields[key] = pieces.count > 1 ? pieces[1].trimmingCharacters(in: .whitespaces) : "" }
+                if part.hasPrefix("TYPE=") { fields["TYPE"] = String(part.dropFirst(5)) }
+            }
+            guard fields["TYPE"] == "SNG", let title = fields["TITLE"], !title.isEmpty, !title.contains(" * ") else { return nil }
+            return (title, fields["ARTIST"] ?? "")
+        }
+        if text.contains("~") {
+            let fields = text.split(separator: "~", omittingEmptySubsequences: false).map { $0.trimmingCharacters(in: .whitespaces) }
+            guard fields.count >= 2, !fields[1].isEmpty else { return nil }
+            return (fields[1], fields[0])
+        }
+        if let dash = text.range(of: " - ") {
+            let artist = text[..<dash.lowerBound].trimmingCharacters(in: .whitespaces)
+            let title = text[dash.upperBound...].trimmingCharacters(in: .whitespaces)
+            if !title.isEmpty { return (title, artist) }
+        }
+        return (text, "")
     }
 
     /// Jumps to `seconds` into the current track.

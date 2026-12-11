@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Browses Favorites, Playlists, and the local Music Library, and plays
+/// Browses Favorites, Radio, Playlists, and the local Music Library, and plays
 /// whatever's selected on the given group's coordinator. Favorites/tracks
 /// play immediately; containers (playlists/albums/artists) can be drilled
 /// into, or played whole via the trailing Play button.
@@ -11,6 +11,7 @@ struct LibraryView: View {
 
     enum Root: String, CaseIterable, Identifiable {
         case favorites = "Favorites"
+        case radio = "Radio"
         case playlists = "Playlists"
         case library = "Local Library"
         #if os(macOS)
@@ -20,6 +21,7 @@ struct LibraryView: View {
         var objectID: String {
             switch self {
             case .favorites: return BrowseRoot.favorites
+            case .radio: return ""
             case .playlists: return BrowseRoot.playlists
             case .library: return BrowseRoot.musicLibraryRoot
             #if os(macOS)
@@ -29,7 +31,12 @@ struct LibraryView: View {
         }
     }
 
-    @State private var root: Root = .favorites
+    @State private var root: Root
+
+    init(group: SonosGroup, root: Root = .favorites) {
+        self.group = group
+        _root = State(initialValue: root)
+    }
     @State private var path: [BrowseItem] = []
     @State private var items: [BrowseItem] = []
     @State private var isLoading = false
@@ -87,6 +94,12 @@ struct LibraryView: View {
     }
 
     private func load() async {
+        // Built-in list: no network, and the same in demo mode.
+        if root == .radio {
+            items = RadioStation.italian.map(\.browseItem)
+            errorMessage = nil
+            return
+        }
         if vm.isDemo {
             items = vm.demoLibraryItems(root: root.rawValue, container: path.last)
             errorMessage = nil
@@ -186,13 +199,16 @@ private struct LibraryRow: View {
             if item.isContainer {
                 Image(systemName: "chevron.right").foregroundStyle(.tertiary)
             }
-            Button(action: onQueue) {
-                Image(systemName: "text.badge.plus")
+            // A live stream has no end, so it makes no sense in the queue.
+            if !isRadio {
+                Button(action: onQueue) {
+                    Image(systemName: "text.badge.plus")
+                }
+                .buttonStyle(.plain)
+                .foregroundStyle(.secondary)
+                .help("Add to the end of the queue")
+                .accessibilityLabel("Add \(item.title) to queue")
             }
-            .buttonStyle(.plain)
-            .foregroundStyle(.secondary)
-            .help("Add to the end of the queue")
-            .accessibilityLabel("Add \(item.title) to queue")
             Button {
                 Task { await onPlay() }
             } label: {
@@ -206,6 +222,8 @@ private struct LibraryRow: View {
         .onTapGesture { Task { await onTap() } }
         .padding(.vertical, 2)
     }
+
+    private var isRadio: Bool { RadioStation.isRadioURI(item.uri) }
 
     @ViewBuilder
     private var artwork: some View {
@@ -224,7 +242,7 @@ private struct LibraryRow: View {
     private var placeholder: some View {
         ZStack {
             RoundedRectangle(cornerRadius: 4).fill(.quaternary)
-            Image(systemName: item.isContainer ? "square.stack.fill" : "music.note")
+            Image(systemName: item.isContainer ? "square.stack.fill" : isRadio ? "dot.radiowaves.left.and.right" : "music.note")
                 .foregroundStyle(.secondary)
         }
     }

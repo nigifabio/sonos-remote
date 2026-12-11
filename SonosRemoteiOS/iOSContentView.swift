@@ -3,6 +3,7 @@ import SwiftUI
 struct iOSContentView: View {
     @EnvironmentObject var vm: SonosViewModel
     @State private var showingLibrary = false
+    @State private var showingRadio = false
     @State private var showingQueue = false
     @State private var showingAlarms = false
     @State private var showingSettings = false
@@ -53,6 +54,13 @@ struct iOSContentView: View {
                                 .disabled(vm.selectedGroup == nil)
 
                                 Button {
+                                    showingRadio = true
+                                } label: {
+                                    Label("Radio", systemImage: "dot.radiowaves.left.and.right")
+                                }
+                                .disabled(vm.selectedGroup == nil)
+
+                                Button {
                                     showingQueue = true
                                 } label: {
                                     Label("Queue", systemImage: "list.number")
@@ -93,6 +101,9 @@ struct iOSContentView: View {
         }
         .sheet(isPresented: $showingLibrary) {
             if let group = vm.selectedGroup { LibraryView(group: group).environmentObject(vm) }
+        }
+        .sheet(isPresented: $showingRadio) {
+            if let group = vm.selectedGroup { LibraryView(group: group, root: .radio).environmentObject(vm) }
         }
         .sheet(isPresented: $showingQueue) {
             if let group = vm.selectedGroup { QueueView(group: group).environmentObject(vm) }

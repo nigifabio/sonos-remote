@@ -32,6 +32,7 @@
 		31B8DDFF97E0CE3B78A2A0EF /* GENASubscriptionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8855A0BA5E8225237500A45E /* GENASubscriptionManager.swift */; };
 		31BC9A3E6FDF8161C56B306F /* LibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42247F0C508649B224C95F88 /* LibraryView.swift */; };
 		32A238472D5E4180956E8E92 /* SonosViewModel+Demo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F477D1F4B6A1640B003470E /* SonosViewModel+Demo.swift */; };
+		3328EA29F642FE8D8053183F /* RadioStation.swift in Sources */ = {isa = PBXBuildFile; fileRef = A56DCA1DDC972A2E110B894F /* RadioStation.swift */; };
 		35D8646256D1F3335A64C3C2 /* RoutineSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 994CABD5592B136D046B1A17 /* RoutineSettings.swift */; };
 		377BF533CE66D837EB1A3E53 /* MusicServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D35179C83D77019D0ABD5EC1 /* MusicServiceTests.swift */; };
 		398F01D7A4F40A09B3B0699B /* XMLHelpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64BB5DE142BCC00BF8163010 /* XMLHelpers.swift */; };
@@ -78,6 +79,7 @@
 		7B22F42CEB5581FF1DE3930A /* iOSContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4B631D57B79B9A15661D077 /* iOSContentView.swift */; };
 		7E3935070A46B0BE845ADA45 /* SonosViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A78C5C9DCBBC8664B487105 /* SonosViewModel.swift */; };
 		80284EC0C23DA07777AC1895 /* SonosViewModelMuteTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0DE9E68D88E104FFC527E1 /* SonosViewModelMuteTests.swift */; };
+		822DE062527EAAB88C4AF999 /* RadioStation.swift in Sources */ = {isa = PBXBuildFile; fileRef = A56DCA1DDC972A2E110B894F /* RadioStation.swift */; };
 		88A1603C3D735771CDFE5228 /* WidgetSharedState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FA0D2D35CD2276D0B877F3C /* WidgetSharedState.swift */; };
 		88B5CDE59961BF8D520EAC33 /* XMLHelpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64BB5DE142BCC00BF8163010 /* XMLHelpers.swift */; };
 		89348BED8499811D165E0482 /* RoomEntity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F5E148A5F52198DAB94EDBE /* RoomEntity.swift */; };
@@ -87,6 +89,7 @@
 		8F63407A3A73450EFB43E107 /* LocalHTTPServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72A4508FE434EC9DC4953F5C /* LocalHTTPServer.swift */; };
 		922A211FDB04AA281DBFB72B /* RoutineMenuItems.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B123A1096A27A975A2DDE22 /* RoutineMenuItems.swift */; };
 		92E518FE2222642D1037A278 /* RoutineSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 994CABD5592B136D046B1A17 /* RoutineSettings.swift */; };
+		946B6985CB5484474E165364 /* RadioStationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0A550EBE87796BD6C913254 /* RadioStationTests.swift */; };
 		95AB1556146B264192A585E8 /* BannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AC04CB8592E56F150E01F0E /* BannerView.swift */; };
 		9722F17F3857A6DA0AA0734A /* SonosRemoteiOSApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6523D96E829AB8BD9EF0743 /* SonosRemoteiOSApp.swift */; };
 		97312C14D318FF0E91188FFC /* SonosViewModelTopologyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CBB6F0730D8DBEDE05DA14A /* SonosViewModelTopologyTests.swift */; };
@@ -101,6 +104,7 @@
 		A30E19C487ED066223FD31D2 /* DIDLParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E9BE5C6BD004E7B154EAD7E /* DIDLParser.swift */; };
 		A38F79E7E465F79F2E0EEA58 /* SonosViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12AB94982FEC37AF7FDD87F4 /* SonosViewModelTests.swift */; };
 		A39C38C305487A05FF3CE874 /* SidebarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71AE6DE09AB7D28979A298AA /* SidebarView.swift */; };
+		A5C55B68DD9E74950047D1E5 /* RadioStation.swift in Sources */ = {isa = PBXBuildFile; fileRef = A56DCA1DDC972A2E110B894F /* RadioStation.swift */; };
 		A7BE0A7F0CF40F927998612F /* GENASubscriptionManagerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE7764A99C59F69B5C41A5AF /* GENASubscriptionManagerTests.swift */; };
 		AAC512843B9322D733723FD1 /* AppTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 82E84C18D5047B674F4362EC /* AppTheme.swift */; };
 		AB67C8CD4DEE5D7E26F4D6AB /* SonosViewModelGenerationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1E9DE7F5C015589489B672E /* SonosViewModelGenerationTests.swift */; };
@@ -221,6 +225,7 @@
 		96B5EC10DB1002195F146840 /* SonosShortcutsIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SonosShortcutsIntents.swift; sourceTree = "<group>"; };
 		994CABD5592B136D046B1A17 /* RoutineSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoutineSettings.swift; sourceTree = "<group>"; };
 		A00C21136FC3539E14D06ED7 /* GENATimeoutParsingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GENATimeoutParsingTests.swift; sourceTree = "<group>"; };
+		A56DCA1DDC972A2E110B894F /* RadioStation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RadioStation.swift; sourceTree = "<group>"; };
 		A6523D96E829AB8BD9EF0743 /* SonosRemoteiOSApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SonosRemoteiOSApp.swift; sourceTree = "<group>"; };
 		A6F911CE39A7AA2C6BC005AC /* SonosControllerQueueAndPlayTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SonosControllerQueueAndPlayTests.swift; sourceTree = "<group>"; };
 		AA94AA730C29A73CB03D3D8B /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
@@ -240,6 +245,7 @@
 		E999A5B4E5F1C24B96BFFAA6 /* WidgetSharedStateTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetSharedStateTests.swift; sourceTree = "<group>"; };
 		EDC646D3B0AA0C81B76257AC /* AudioDeviceManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioDeviceManager.swift; sourceTree = "<group>"; };
 		EE7764A99C59F69B5C41A5AF /* GENASubscriptionManagerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GENASubscriptionManagerTests.swift; sourceTree = "<group>"; };
+		F0A550EBE87796BD6C913254 /* RadioStationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RadioStationTests.swift; sourceTree = "<group>"; };
 		F22EFBA775BFDEF99E33A8AF /* AppThemeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppThemeTests.swift; sourceTree = "<group>"; };
 		F55FEBC79B962B6AC4CD430C /* SonosRemoteApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SonosRemoteApp.swift; sourceTree = "<group>"; };
 		F61FE0DA9EECD4034421E121 /* SonosControllerPlaybackExtrasTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SonosControllerPlaybackExtrasTests.swift; sourceTree = "<group>"; };
@@ -324,6 +330,7 @@
 				1F487B31E1A910FC47419151 /* LocalLibraryServiceTests.swift */,
 				D35179C83D77019D0ABD5EC1 /* MusicServiceTests.swift */,
 				0B6A4CEFA360F2CBA6ED87C3 /* PlaybackHistoryFileTests.swift */,
+				F0A550EBE87796BD6C913254 /* RadioStationTests.swift */,
 				12BCB3FC5394AD3E82D00E3A /* SonosControllerAlarmTests.swift */,
 				2F1CC382F0932F1B65906772 /* SonosControllerEQTests.swift */,
 				42969594FCD613A94D9F444F /* SonosControllerParsingTests.swift */,
@@ -385,6 +392,7 @@
 				82E84C18D5047B674F4362EC /* AppTheme.swift */,
 				E831B8309CE27674623C8230 /* BrowseItem.swift */,
 				910845414472015103A1D0AD /* PlaybackHistoryEntry.swift */,
+				A56DCA1DDC972A2E110B894F /* RadioStation.swift */,
 				994CABD5592B136D046B1A17 /* RoutineSettings.swift */,
 				59943AC6548FF998D36527D1 /* SonosAlarm.swift */,
 				92ACF815A0A18E08D313DFDF /* SonosHouseholdGrouping.swift */,
@@ -537,7 +545,7 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
-				LastUpgradeCheck = 1430;
+				LastUpgradeCheck = 1600;
 				TargetAttributes = {
 					AC43550CE669FAC832F879A3 = {
 						ProvisioningStyle = Automatic;
@@ -600,6 +608,7 @@
 				8971380F07FBA30C9AFDE7D9 /* PlaybackHistoryEntry.swift in Sources */,
 				50FDC5F5E406A0077B447C2E /* PlaybackHistoryFile.swift in Sources */,
 				C7658F596146BEFF9FAAE3DE /* QueueView.swift in Sources */,
+				A5C55B68DD9E74950047D1E5 /* RadioStation.swift in Sources */,
 				6F3451D55D33A9A0A91F24A2 /* RoutineMenuItems.swift in Sources */,
 				2AB9F056A63A50E60781140B /* RoutineSettings.swift in Sources */,
 				FFDBDC49D5318D374293C1E4 /* SOAPClient.swift in Sources */,
@@ -632,6 +641,7 @@
 				BA4A442277AF9262DC2B8F9E /* BrowseItem.swift in Sources */,
 				A30E19C487ED066223FD31D2 /* DIDLParser.swift in Sources */,
 				424FB374EC479545FC5BC0F2 /* PlaybackHistoryEntry.swift in Sources */,
+				822DE062527EAAB88C4AF999 /* RadioStation.swift in Sources */,
 				89348BED8499811D165E0482 /* RoomEntity.swift in Sources */,
 				92E518FE2222642D1037A278 /* RoutineSettings.swift in Sources */,
 				08350077AB8BB560630517A2 /* SOAPClient.swift in Sources */,
@@ -666,6 +676,7 @@
 				1E9D27E5D2F26A9A2EEFAD3C /* LocalLibraryServiceTests.swift in Sources */,
 				377BF533CE66D837EB1A3E53 /* MusicServiceTests.swift in Sources */,
 				AFED2D6365B221921D025B6B /* PlaybackHistoryFileTests.swift in Sources */,
+				946B6985CB5484474E165364 /* RadioStationTests.swift in Sources */,
 				EF454AD58BF62DBA26D4C58D /* SonosControllerAlarmTests.swift in Sources */,
 				7059289AF34773717322B2D9 /* SonosControllerEQTests.swift in Sources */,
 				AEF8759F99068B5C6BAA36ED /* SonosControllerParsingTests.swift in Sources */,
@@ -715,6 +726,7 @@
 				219E520770AC5972D4B325D1 /* PlaybackHistoryEntry.swift in Sources */,
 				B6572D791499FE173BEE2119 /* PlaybackHistoryFile.swift in Sources */,
 				526782B2CD6DEE424FF021F9 /* QueueView.swift in Sources */,
+				3328EA29F642FE8D8053183F /* RadioStation.swift in Sources */,
 				922A211FDB04AA281DBFB72B /* RoutineMenuItems.swift in Sources */,
 				35D8646256D1F3335A64C3C2 /* RoutineSettings.swift in Sources */,
 				013CA28DBE87A2420DEBABC3 /* SOAPClient.swift in Sources */,
