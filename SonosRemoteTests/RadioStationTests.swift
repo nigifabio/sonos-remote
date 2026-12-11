@@ -94,7 +94,10 @@ final class RadioStationTests: XCTestCase {
 
     func testHLSTrackURICountsAsRadio() {
         XCTAssertTrue(RadioStation.isRadioTrackURI("hls-radio://http://stream.rds.radio/audio/rds.stream_aac/playlist.m3u8"))
+        XCTAssertTrue(RadioStation.isRadioTrackURI("aac://http://streamingv2.shoutcast.com/radio-zeta_48.aac"))
         XCTAssertFalse(RadioStation.isRadioTrackURI("x-sonos-spotify:spotify%3atrack%3a123"))
+        XCTAssertFalse(RadioStation.isRadioTrackURI("http://10.0.0.5:57123/music/song.mp3"))
+        XCTAssertFalse(RadioStation.isRadioTrackURI("x-file-cifs://nas/music/song.flac"))
     }
 
     func testTrackInfoAsksForTheStationOnlyForRadio() async throws {

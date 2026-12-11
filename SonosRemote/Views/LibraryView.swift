@@ -33,6 +33,13 @@ struct LibraryView: View {
 
     @State private var root: Root
 
+    // Wide enough that every tab fits, the Mac having one more (My Mac).
+    #if os(macOS)
+    private static let sheetWidth: CGFloat = 580
+    #else
+    private static let sheetWidth: CGFloat = 460
+    #endif
+
     init(group: SonosGroup, root: Root = .favorites) {
         self.group = group
         _root = State(initialValue: root)
@@ -88,7 +95,7 @@ struct LibraryView: View {
                 .listStyle(.plain)
             }
         }
-        .frame(width: 460, height: 560)
+        .frame(width: Self.sheetWidth, height: 560)
         .bannerOverlay(vm)
         .task { await load() }
     }

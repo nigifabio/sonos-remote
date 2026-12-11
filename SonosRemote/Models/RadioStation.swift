@@ -44,10 +44,15 @@ struct RadioStation: Identifiable, Hashable {
         uri.hasPrefix("x-rincon-mp3radio:")
     }
 
-    /// While a station plays, its track URI is the transport URI for a
-    /// plain stream, but `hls-radio://<url>` for an HLS one.
+    /// While a station plays, Sonos reports its track URI by codec: the
+    /// transport URI itself for MP3, `aac://http://…` for AAC and
+    /// `hls-radio://http://…` for HLS. Any `<codec>://http(s)://` wrapper
+    /// is a stream Sonos opened as radio.
     static func isRadioTrackURI(_ uri: String) -> Bool {
-        isRadioURI(uri) || uri.hasPrefix("hls-radio:")
+        if isRadioURI(uri) { return true }
+        guard let schemeEnd = uri.range(of: "://") else { return false }
+        let rest = uri[schemeEnd.upperBound...]
+        return rest.hasPrefix("http://") || rest.hasPrefix("https://")
     }
 
     /// Same order and names as the Home Assistant list (wiki: services/home-assistant).
