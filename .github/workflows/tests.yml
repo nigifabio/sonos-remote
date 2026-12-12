@@ -68,8 +68,11 @@ jobs:
       - name: Build the app (Release)
         run: |
           set -o pipefail
+          # Universal: newer Xcodes build for Apple silicon only by default.
           xcodebuild -project SonosRemote.xcodeproj -scheme SonosRemote -configuration Release \
+            -destination 'generic/platform=macOS' ARCHS="arm64 x86_64" ONLY_ACTIVE_ARCH=NO \
             -derivedDataPath build clean build | tee release-build.log | grep -E "error:|\*\* BUILD"
+          lipo build/Build/Products/Release/SonosRemote.app/Contents/MacOS/SonosRemote -verify_arch arm64 x86_64
 
       - name: Build the installer
         run: |
@@ -83,7 +86,9 @@ jobs:
           # Not relocatable: always install to /Applications rather than over
           # whatever other copy of the app the installer finds on the disk.
           pkgbuild --analyze --root pkgroot components.plist
-          /usr/libexec/PlistBuddy -c "Set :0:BundleIsRelocatable false" components.plist
+          # Newer pkgbuild versions leave the key out, so add it when missing.
+          /usr/libexec/PlistBuddy -c "Set :0:BundleIsRelocatable false" components.plist \
+            || /usr/libexec/PlistBuddy -c "Add :0:BundleIsRelocatable bool false" components.plist
           pkgbuild --root pkgroot --component-plist components.plist --install-location / \
             --identifier com.fabionigi.SonosRemote.installer --version "$VERSION" "SonosRemote-$VERSION.pkg"
           echo "PKG=SonosRemote-$VERSION.pkg" >> "$GITHUB_ENV"

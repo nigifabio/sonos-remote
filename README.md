@@ -3,7 +3,7 @@
 [![Tests](https://github.com/nigifabio/sonos-remote/actions/workflows/tests.yml/badge.svg)](https://github.com/nigifabio/sonos-remote/actions/workflows/tests.yml)
 
 A native SwiftUI app for controlling your Sonos system — a Mac app (Apple
-Silicon) plus an iOS/iPadOS companion. No cloud, no background server: it
+silicon and Intel) plus an iOS/iPadOS companion. No cloud, no background server: it
 talks directly to your speakers over local UPnP/SOAP on port 1400, the same
 protocol Sonos' own apps use, and gets instant state updates via UPnP
 eventing (GENA) instead of just polling.
@@ -52,7 +52,7 @@ eventing (GENA) instead of just polling.
 - **Radio**: 20 Italian stations built in (Rai Radio 1/2/3, Classica,
   Isoradio, Radio 24, RTL 102.5, Deejay, Capital, m2o, 105, Virgin, R101,
   Monte Carlo, Radio Italia, RDS, Kiss Kiss, Radiofreccia, Subasio, Zeta),
-  playable on any room without making them Sonos favourites first. Open it
+  playable on any room without making them Sonos favorites first. Open it
   from More ▸ Radio or the Radio tab of the Library. Now playing shows the
   station and, when the station sends it, the current song.
 - **Queue management**: view, reorder (drag), remove, and jump to any track
@@ -106,7 +106,7 @@ eventing (GENA) instead of just polling.
 
 ## Platforms
 
-- **Mac** (`SonosRemote` scheme): full feature set, Apple Silicon, macOS 14+.
+- **Mac** (`SonosRemote` scheme): full feature set, Apple silicon and Intel, macOS 14+.
 - **iOS/iPadOS** (`SonosRemoteiOS` scheme): everything above except the menu
   bar tray, the widget, and Intercom (which needs the Mac-only Core Audio
   input-device picker) — that's a documented gap, not a protocol limitation;
@@ -118,12 +118,21 @@ discovery/SOAP/GENA code and the same `SonosViewModel` run on both platforms.
 
 ## Requirements
 
-- Apple Silicon Mac, macOS 14 (Sonoma) or later, for the Mac app
+- Mac with Apple silicon or Intel, macOS 14 (Sonoma) or later, for the Mac app
 - iOS/iPadOS 17+ device or simulator, for the companion app
 - Xcode 15+
 - Same LAN/Wi-Fi as your Sonos speakers
 - [xcodegen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`) to (re)generate the `.xcodeproj`
 - Works with both **Sonos S2** and **Sonos S1** (legacy) systems — see below
+
+## Install
+
+Download the `.pkg` from the
+[latest release](https://github.com/nigifabio/sonos-remote/releases/latest)
+and run it. It is ad-hoc signed, not notarized, so macOS blocks it the first
+time: open System Settings ▸ Privacy & Security and click **Open Anyway**.
+When the app asks to find devices on your local network, allow it: no
+speakers appear until you do.
 
 ## Build & run
 
@@ -176,7 +185,7 @@ xcodegen generate
 xcodebuild -project SonosRemote.xcodeproj -scheme SonosRemoteTests -destination 'platform=macOS,arch=arm64' test
 ```
 
-215 tests, run on every push by GitHub Actions (`.github/workflows/tests.yml`,
+229 tests, run on every push by GitHub Actions (`.github/workflows/tests.yml`,
 which also builds the iOS app). Covers XML/SOAP/DIDL parsing (including regression tests for two
 real bugs — see below), zone-topology parsing against realistic fixtures,
 the WAV file builder used by Intercom, GENA event parsing (`LastChange` →
@@ -303,7 +312,7 @@ the speakers:
 
 | Request | Body | Result |
 |---|---|---|
-| `GET /api/status` | — | `{"ok": true, "version": "1.3", "rooms": ["Office", …]}` |
+| `GET /api/status` | — | `{"ok": true, "version": "1.4", "rooms": ["Office", …]}` |
 | `POST /api/announce` | `{"text": "…", "rooms": ["Office"], "volume": 20, "voice": "Alice"}` (only `text` is required) | Speaks the text, restores what was playing, returns the rooms that heard it |
 
 ```bash
@@ -388,7 +397,7 @@ against an S1 household without any protocol-level changes. Concretely:
 
 **Verified against real S1 hardware.** Building the multi-household
 discovery above immediately surfaced a genuine S1 device already sitting
-on the test network — a Sonos Play:5 (`amelia Room`, model `S5`, firmware
+on the test network — a Sonos Play:5 (model `S5`, firmware
 `11.16.1`) that every previous version of this app had been completely
 blind to. A full read-only pass against it, using the exact same
 unmodified protocol code paths used for S2 devices, came back clean:
