@@ -9,7 +9,7 @@ final class SonosViewModelTopologyTests: XCTestCase {
     private let office = SonosDevice(uuid: "A", name: "Office", host: "192.0.2.10")
     private let bedroom = SonosDevice(uuid: "B", name: "Bedroom", host: "192.0.2.11")
     private let kitchen = SonosDevice(uuid: "C", name: "Kitchen", host: "192.0.2.12")
-    private let legacy = SonosDevice(uuid: "Z", name: "amelia Room", host: "192.0.2.212")
+    private let legacy = SonosDevice(uuid: "Z", name: "Study", host: "192.0.2.212")
 
     override func setUp() {
         super.setUp()

@@ -4,7 +4,7 @@ import XCTest
 final class SonosHouseholdGroupingTests: XCTestCase {
     private let kitchen = SonosDevice(uuid: "A", name: "Kitchen", host: "10.0.0.10")
     private let office = SonosDevice(uuid: "B", name: "Office", host: "10.0.0.11")
-    private let legacy = SonosDevice(uuid: "C", name: "amelia Room", host: "10.0.0.212")
+    private let legacy = SonosDevice(uuid: "C", name: "Study", host: "10.0.0.212")
 
     // MARK: - split (sidebar S1/S2 sectioning)
 

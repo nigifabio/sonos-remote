@@ -5,7 +5,7 @@ final class SonosPartyModeTests: XCTestCase {
     private let office = SonosDevice(uuid: "A", name: "Office", host: "10.0.0.10")
     private let bedroom = SonosDevice(uuid: "B", name: "Bedroom", host: "10.0.0.11")
     private let kitchen = SonosDevice(uuid: "C", name: "Kitchen", host: "10.0.0.12")
-    private let legacy = SonosDevice(uuid: "Z", name: "amelia Room", host: "10.0.0.212")
+    private let legacy = SonosDevice(uuid: "Z", name: "Study", host: "10.0.0.212")
 
     private func group(_ id: String, _ members: [SonosDevice], household: String = "S2") -> SonosGroup {
         SonosGroup(id: id, coordinatorUUID: members[0].uuid, members: members, householdID: household)

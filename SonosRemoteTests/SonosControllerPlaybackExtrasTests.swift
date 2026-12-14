@@ -109,7 +109,7 @@ final class SonosControllerPlaybackExtrasTests: XCTestCase {
     <ZoneGroup Coordinator="RINCON_B" ID="RINCON_B:1"><ZoneGroupMember UUID="RINCON_B" ZoneName="Office" Location="http://10.0.0.11:1400/xml/device_description.xml"/><ZoneGroupMember UUID="RINCON_A" ZoneName="Bedroom" Location="http://10.0.0.10:1400/xml/device_description.xml"/></ZoneGroup>
     """
     private let s1Topology = """
-    <ZoneGroup Coordinator="RINCON_Z" ID="RINCON_Z:9"><ZoneGroupMember UUID="RINCON_Z" ZoneName="amelia Room" Location="http://10.0.0.212:1400/xml/device_description.xml"/></ZoneGroup>
+    <ZoneGroup Coordinator="RINCON_Z" ID="RINCON_Z:9"><ZoneGroupMember UUID="RINCON_Z" ZoneName="Study" Location="http://10.0.0.212:1400/xml/device_description.xml"/></ZoneGroup>
     """
 
     func testEveryGroupOfOneAnswerSharesAHouseholdID() async throws {
